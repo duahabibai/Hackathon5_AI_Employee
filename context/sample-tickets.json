@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "channel": "email",
+    "customer_email": "john.doe@acme.com",
+    "timestamp": "2024-01-15T10:30:00Z",
+    "subject": "Need help importing contacts from CSV",
+    "message": "Hi team, I'm trying to import my existing customer contacts from a CSV file but keep getting a format error. Can you help me with the correct format?",
+    "sentiment": "neutral",
+    "urgency": "medium",
+    "category": "onboarding"
+  },
+  {
+    "id": 2,
+    "channel": "whatsapp",
+    "customer_phone": "+1234567890",
+    "timestamp": "2024-01-15T14:22:00Z",
+    "message": "Hey! My pipeline isn't showing any deals. Where did they all go? Panic mode 😰",
+    "sentiment": "negative",
+    "urgency": "high",
+    "category": "functionality"
+  },
+  {
+    "id": 3,
+    "channel": "web_form",
+    "customer_email": "sarah.manager@business.io",
+    "timestamp": "2024-01-15T16:45:00Z",
+    "subject": "Integration with our accounting software",
+    "message": "We're looking to integrate SaaSFlow with our accounting software Xero. Is this possible? We need to sync customer invoices and payments automatically.",
+    "sentiment": "positive",
+    "urgency": "low",
+    "category": "integration"
+  },
+  {
+    "id": 4,
+    "channel": "email",
+    "customer_email": "mike.tech@startup.co",
+    "timestamp": "2024-01-16T09:15:00Z",
+    "subject": "API rate limiting question",
+    "message": "We've been hitting API limits during our data sync process. Can you explain the rate limits and suggest ways to optimize our integration?",
+    "sentiment": "neutral",
+    "urgency": "medium",
+    "category": "technical"
+  },
+  {
+    "id": 5,
+    "channel": "whatsapp",
+    "customer_phone": "+9876543210",
+    "timestamp": "2024-01-16T11:30:00Z",
+    "message": "How do I create custom fields for my contacts? Need to track industry and company size. Thanks!",
+    "sentiment": "positive",
+    "urgency": "low",
+    "category": "customization"
+  },
+  {
+    "id": 6,
+    "channel": "web_form",
+    "customer_email": "support@enterprise.com",
+    "timestamp": "2024-01-16T13:45:00Z",
+    "subject": "Critical issue - cannot login",
+    "message": "Our entire team cannot login to the system. We're getting an 'Invalid credentials' error despite entering correct passwords. This is affecting our ability to serve customers. Please prioritize.",
+    "sentiment": "negative",
+    "urgency": "critical",
+    "category": "login_issue"
+  }
+]

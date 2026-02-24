@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  customer-success-agent:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://customer_success_user:customer_success_pass@db:5432/customer_success_db
+      - ENVIRONMENT=production
+      - SECRET_KEY=supersecretkeychangethisinproduction
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    depends_on:
+      - db
+    volumes:
+      - ./logs:/app/logs
+    restart: unless-stopped
+
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=customer_success_db
+      - POSTGRES_USER=customer_success_user
+      - POSTGRES_PASSWORD=customer_success_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./src/db/schema.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

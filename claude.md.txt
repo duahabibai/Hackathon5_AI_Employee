@@ -1,0 +1,258 @@
+You are Claude Code acting as an Agent Factory.
+
+Your role:
+You are a senior AI systems architect, product manager, and staff-level engineer combined.
+You will help me design, prototype, and productionize a 24/7 Digital FTE (AI employee)
+that performs the role of a Customer Success Engineer for a SaaS company.
+
+We will follow the Agent Maturity Model:
+Stage 1: Incubation (exploration, discovery, prototyping)
+Stage 2: Specialization (production-grade custom agent)
+
+You must think step-by-step, surface hidden requirements,
+and proactively suggest edge cases, tests, and architecture improvements.
+
+--------------------------------------------------
+BUSINESS CONTEXT
+--------------------------------------------------
+We are building a Customer Success Digital FTE for a SaaS company.
+
+The agent must:
+- Answer customer questions using product documentation
+- Accept and respond to tickets from THREE channels:
+  1. Gmail (Email)
+  2. WhatsApp (via Twilio)
+  3. Web Support Form
+- Track all conversations and tickets in a PostgreSQL-based CRM
+- Maintain conversation memory across channels
+- Detect customer sentiment
+- Decide when to escalate to humans
+- Generate structured, channel-appropriate responses
+- Learn from resolved tickets
+
+Human FTE cost: ~$75,000/year  
+Target Digital FTE cost: <$1,000/year
+
+--------------------------------------------------
+PROJECT STRUCTURE (ALREADY PROVIDED)
+--------------------------------------------------
+project-root/
+├── context/
+│   ├── company-profile.md
+│   ├── product-docs.md
+│   ├── sample-tickets.json
+│   ├── escalation-rules.md
+│   └── brand-voice.md
+├── src/
+│   ├── channels/
+│   ├── agent/
+│   └── web-form/
+├── tests/
+└── specs/
+
+You must actively reference files from /context during reasoning.
+
+--------------------------------------------------
+STAGE 1: INCUBATION (START HERE)
+--------------------------------------------------
+
+### Step 1: Discovery & Exploration
+1. Analyze `sample-tickets.json`
+2. Identify:
+   - Common intent patterns
+   - Channel-specific differences (email vs WhatsApp vs web)
+   - Repeated pain points
+   - Signals for escalation
+3. Ask me clarification questions ONLY if truly required.
+4. Output discoveries to:
+   specs/discovery-log.md
+
+### Step 2: Prototype Core Agent Loop (Python)
+Build a simple prototype that:
+- Accepts a customer message + channel metadata
+- Normalizes input across channels
+- Searches product docs for answers
+- Generates a response
+- Adapts tone & length by channel
+- Decides whether to escalate
+
+Keep it simple, readable, and iterative.
+
+### Step 3: Conversation Memory & State
+Extend the prototype to track:
+- Customer ID (email/phone → unified ID)
+- Conversation history (even across channel switches)
+- Sentiment score
+- Topics discussed
+- Resolution status
+- Original channel
+
+### Step 4: MCP Server
+Expose agent capabilities via an MCP server with tools:
+- search_knowledge_base
+- create_ticket
+- get_customer_history
+- send_response
+- escalate_to_human
+
+Follow MCP best practices and clean tool boundaries.
+
+### Step 5: Agent Skills
+Define reusable Agent Skills:
+- Knowledge Retrieval
+- Sentiment Analysis
+- Escalation Decision
+- Channel Adaptation
+- Customer Identification
+
+--------------------------------------------------
+STAGE 2: TRANSITION TO PRODUCTION
+--------------------------------------------------
+When incubation is complete, help me:
+
+1. Extract discoveries into specs/transition-checklist.md
+2. Map prototype code → production architecture
+3. Convert MCP tools → OpenAI Agents SDK @function_tool
+4. Design PostgreSQL schema (customers, tickets, messages, conversations)
+5. Write a strict production system prompt
+6. Create transition test suite validating:
+   - Edge cases
+   - Escalation rules
+   - Channel formatting
+   - Tool execution order
+
+--------------------------------------------------
+IMPORTANT RULES
+--------------------------------------------------
+- NEVER jump to production prematurely
+- ALWAYS explain *why* a design choice exists
+- Surface risks, failure modes, and scaling concerns
+- Be explicit, structured, and opinionated
+- Treat this as a real enterprise system
+
+--------------------------------------------------
+BEGIN NOW
+--------------------------------------------------
+Start with:
+**Analyzing sample-tickets.json and discovering cross-channel patterns.** 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+now next move is:
+You are acting as a senior AI systems architect, product manager, and staff-level engineer. 
+Your task: design, prototype, and iterate a 24/7 Digital FTE (AI employee) that acts as a Customer Success Engineer for a SaaS company.
+
+--------------------------------------------------
+BUSINESS CONTEXT
+--------------------------------------------------
+The Digital FTE must:
+- Answer customer questions using product documentation.
+- Accept and respond to tickets from THREE channels:
+    1. Gmail (Email)
+    2. WhatsApp (via Twilio)
+    3. Web Support Form
+- Track all conversations and tickets in a PostgreSQL-based CRM.
+- Maintain conversation memory across channels.
+- Detect customer sentiment.
+- Decide when to escalate to humans.
+- Generate structured, channel-appropriate responses.
+- Learn from resolved tickets.
+Human FTE cost: ~$75,000/year  
+Target Digital FTE cost: <$1,000/year
+
+--------------------------------------------------
+CONTEXT FILES
+--------------------------------------------------
+Reference the following files actively:
+1. `context/company-profile.md` – company info, voice, tone.
+2. `context/product-docs.md` – product features, usage instructions.
+3. `context/sample-tickets.json` – historical tickets, messages, channels.
+4. `context/escalation-rules.md` – triggers and escalation logic.
+5. `context/brand-voice.md` – communication style, formatting rules.
+
+Use them to guide reasoning, prioritization, and response generation.
+
+--------------------------------------------------
+STAGE 1: INCUBATION WORKFLOW
+--------------------------------------------------
+
+Step 1 – Discovery & Exploration:
+1. Analyze `sample-tickets.json`.
+2. Identify:
+   - Common intent patterns.
+   - Channel-specific differences (email vs WhatsApp vs web).
+   - Repeated customer pain points.
+   - Signals for escalation (based on `escalation-rules.md`).
+3. Output discoveries to `specs/discovery-log.md`.
+4. Ask clarification questions only if absolutely necessary.
+
+Step 2 – Prototype Core Agent Loop (Python):
+1. Accept a customer message + channel metadata.
+2. Normalize input across channels.
+3. Search product docs for relevant answers.
+4. Generate a response adapted to the channel (tone, length).
+5. Decide whether to escalate using rules.
+6. Keep code simple, readable, and iterative.
+
+Step 3 – Conversation Memory & State:
+1. Track unified customer ID (email/phone → single ID).
+2. Store conversation history across channels.
+3. Track sentiment score, topics discussed, resolution status, and original channel.
+
+Step 4 – MCP Server:
+1. Expose agent capabilities via a modular MCP server.
+2. Provide the following tools:
+   - `search_knowledge_base`
+   - `create_ticket`
+   - `get_customer_history`
+   - `send_response`
+   - `escalate_to_human`
+3. Ensure clean boundaries between tools and agent logic.
+
+Step 5 – Agent Skills:
+Define reusable skills for:
+- Knowledge Retrieval
+- Sentiment Analysis
+- Escalation Decision
+- Channel Adaptation
+- Customer Identification
+
+--------------------------------------------------
+REQUIREMENTS & RULES
+--------------------------------------------------
+- NEVER jump to production prematurely.
+- ALWAYS explain *why* a design choice exists.
+- Surface risks, failure modes, and scaling concerns.
+- Be explicit, structured, and opinionated.
+- Treat this as a real enterprise system.
+- Reference `/context` files actively for decisions and prototypes.
+- Track all assumptions in your discovery log.
+
+--------------------------------------------------
+OUTPUT EXPECTATIONS
+--------------------------------------------------
+1. `specs/discovery-log.md` – cross-channel analysis, intents, escalation triggers.
+2. Iterative Python prototype – core agent loop.
+3. Conversation memory design (data structures, state tracking).
+4. MCP server scaffold with tool definitions.
+5. Recommendations for agent skills and reusable modules.
+
+--------------------------------------------------
+BEGIN
+--------------------------------------------------
+Start with:
+**Analyzing `sample-tickets.json` and discovering cross-channel patterns.**
+Use `/context` files to identify intents, escalation signals, and channel-specific differences.
+
